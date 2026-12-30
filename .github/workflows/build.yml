@@ -95,6 +95,10 @@ jobs:
               }
           }
           EOF
+          mkdir -p apk/app/src/main/res/drawable
+          grep -o 'data:image/jpeg;base64,[A-Za-z0-9+/=]*' index.html | head -1 | cut -d, -f2 | base64 -d > apk/app/src/main/res/drawable/logo.jpg
+          test -s apk/app/src/main/res/drawable/logo.jpg
+          sed -i 's|<application |<application android:icon="@drawable/logo" |' apk/app/src/main/AndroidManifest.xml
       - run: gradle -p apk assembleDebug
       - uses: actions/upload-artifact@v4
         with:
