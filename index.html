@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Campus Resource Navigator</title>
+<meta name="claude:search" content="A mobile student support directory app with sample campus resources. Search libraries, counseling, accessibility and office contacts, view hours, and bookmark them. Warm cream and brick-red design.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:#fdf9f4;color:#201b18;font:15px/1.45 'Hanken Grotesk',sans-serif}
+main,header{max-width:460px;margin:auto;padding:14px 16px}main{padding-bottom:90px}
+header{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e3c4bb}header img{width:34px;border-radius:8px}header a{margin-left:auto;background:#aeeee8;color:#0b4f4b;padding:4px 9px;border-radius:6px;font-weight:700;font-size:12px;text-decoration:none}
+h1,h2,h3,b.t{font-family:Outfit,sans-serif;margin:0}h1{font-size:26px}h3{font-size:17px}p{margin:6px 0}
+input{width:100%;font:inherit;padding:11px 12px;border:1px solid #e3c4bb;border-radius:9px;background:#fff;color:inherit;margin:6px 0 10px}
+button,.btn{font:600 14px 'Hanken Grotesk',sans-serif;border:1px solid #e3c4bb;background:#fff;color:#201b18;border-radius:8px;padding:9px 12px;cursor:pointer;text-decoration:none;text-align:center}
+.pri{background:#983125;border-color:#983125;color:#fff}.full{width:100%;margin-top:8px}.on{background:#aeeee8;border-color:#2b6b66}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chips button{border-radius:99px;padding:5px 12px;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}.grid button{text-align:left}
+.card{background:#fff;border:1px solid #e3c4bb;border-radius:10px;padding:12px;margin-top:10px}.tag{display:inline-block;background:#aeeee8;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:700}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}small{color:#5c4a45}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fdf9f4;border-top:1px solid #e3c4bb;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0))}nav button{flex:1;border:0;background:none}nav .sel{background:#f6ece6;color:#983125}
+.center{text-align:center;padding-top:12vh}.center img{width:110px;border-radius:20px}
+body.dark,.dark header,.dark nav{background:#1c1715;color:#f3e9e4}.dark .card,.dark input,.dark button:not(.pri):not(.on),.dark .btn:not(.pri){background:#2a2220;color:#f3e9e4;border-color:#5a443d}.dark nav button{border:0}.dark small{color:#cdb8b0}.dark .tag,.dark .on{color:#0b3b38}
+</style></head><body><div id="app"></div><script>window.LOGO_INTRO_RENDER=true;</script><script>
+
+(function () {
+  var SETTINGS = {
+    oncePerVisit: true,      // false = play on every page load
+    background: "#f9f4ed",
+    holdSeconds: 4.2,        // total length before fading to your site
+    fadeSeconds: 0.6
+  };
+  var P = {"archR": "M511.25 294.25L496.25 295.00L479.00 298.00L463.00 303.00L451.50 308.00L441.50 313.25L429.75 321.00L415.75 332.75L403.00 346.75L392.00 362.75L384.00 378.75L379.00 392.50L375.00 408.00L373.25 420.50L372.75 428.25L372.50 518.50L373.00 522.25L388.00 526.75L402.00 532.00L423.25 542.00L437.75 550.25L438.00 428.50L440.75 413.50L444.00 404.50L447.00 398.50L452.00 390.75L457.25 384.25L465.75 376.25L473.50 370.75L488.75 363.50L511.50 295.50Z", "needleR": "M511.25 400.75L507.00 413.50L496.75 450.00L476.00 519.50L476.50 520.75L511.75 491.50L511.75 402.25Z", "book": "M537.00 673.50L537.75 673.25ZM486.00 673.25L486.50 673.25ZM231.00 648.00L231.00 648.75L232.00 649.00L254.25 645.75L279.00 644.00L295.25 643.75L322.25 644.75L341.25 646.75L360.25 649.75L393.25 657.75L408.75 663.00L423.25 668.75L434.50 674.00L450.00 682.75L464.25 693.00L471.25 699.50L474.75 703.50L479.00 713.00L482.50 717.50L487.00 721.75L495.50 726.50L503.50 728.75L509.25 729.50L516.75 729.25L524.75 727.75L530.00 725.75L536.50 722.00L541.00 718.00L544.75 713.25L549.00 703.75L550.75 701.50L562.00 691.25L567.50 687.00L578.50 680.00L587.50 675.00L604.50 667.00L617.75 662.00L634.25 656.75L654.00 651.75L669.75 648.75L691.50 645.75L716.50 644.00L750.50 644.25L769.50 645.75L791.75 649.00L793.00 648.75L784.50 633.25L762.50 596.00L745.75 595.25L723.75 595.25L704.50 596.25L683.00 599.00L657.50 604.00L633.50 611.25L613.50 619.00L591.00 630.25L572.50 642.00L555.75 655.00L542.25 668.25L538.25 673.00L537.75 672.75L540.00 668.75L552.00 653.50L569.00 636.25L581.75 626.00L593.50 617.75L606.50 610.00L618.50 603.75L632.00 597.75L648.50 591.75L662.00 587.75L678.75 583.75L706.50 579.50L715.75 578.75L736.75 578.50L737.25 578.00L720.75 548.75L708.75 528.25L707.50 527.50L693.00 529.00L669.50 533.00L643.75 540.00L622.75 548.00L611.75 553.00L599.50 559.50L583.75 569.25L570.25 579.25L560.00 588.25L550.75 597.50L541.00 608.50L532.00 620.50L526.00 629.75L518.00 644.25L512.25 657.75L511.00 657.25L506.75 646.25L496.50 627.50L480.75 605.75L462.75 587.00L453.00 578.75L440.00 569.00L420.25 557.00L397.00 546.25L380.25 540.00L354.25 533.00L337.75 530.00L316.25 527.50L315.00 528.50L289.00 574.00L286.75 577.00L286.75 578.25L308.25 578.75L320.00 579.75L346.25 584.00L363.00 588.00L389.25 596.75L403.25 602.75L415.50 609.00L430.25 617.75L451.25 633.25L457.50 638.75L470.00 651.50L485.75 671.50L485.75 672.50L468.00 654.75L453.25 643.25L437.75 633.00L415.00 621.00L396.25 613.25L370.25 605.00L346.50 600.00L316.50 596.00L300.25 595.25L277.50 595.25L261.25 596.25Z", "archT": "M511.50 294.25L513.00 296.50L535.00 363.25L536.50 364.50L545.00 367.75L550.75 371.00L561.00 378.50L565.50 383.00L570.50 389.00L575.75 396.75L579.75 404.50L583.00 413.50L585.00 422.50L586.00 432.25L586.00 550.25L586.50 550.50L599.25 542.75L617.75 533.75L635.00 527.00L650.75 522.25L651.25 521.50L651.25 432.50L650.50 420.50L648.50 406.75L644.50 391.25L640.00 378.75L631.00 361.50L620.50 346.25L608.25 332.75L593.00 320.25L577.00 310.25L561.00 303.00L545.00 298.00L529.00 295.25Z", "needleT": "M511.50 398.50L511.00 400.50L512.00 402.25L511.75 491.75L512.75 492.00L547.50 521.00L548.50 521.25L534.75 476.25L526.75 447.50L513.00 402.00L512.50 398.75Z"};
+
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function seg(t, a, b) { return clamp((t - a) / (b - a)); }
+  function out(p) { return 1 - Math.pow(1 - p, 3); }
+  function inOut(p) { return p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2; }
+  function back(p) { var c = 1.4; return 1 + (c+1)*Math.pow(p-1,3) + c*Math.pow(p-1,2); }
+
+  function createLogo(host) {
+    host.innerHTML =
+      '<svg viewBox="112 112 800 800" width="100%" height="100%" role="img" aria-label="Logo">' +
+      '<defs><clipPath id="li-rise"><rect x="300" width="424" height="400"/></clipPath>' +
+      '<clipPath id="li-l"><rect x="200" y="480" width="314" height="300"/></clipPath>' +
+      '<clipPath id="li-r"><rect x="510" y="480" width="314" height="300"/></clipPath></defs>' +
+      '<g id="li-all">' +
+      '<g clip-path="url(#li-rise)"><path fill="#993923" d="' + P.archR + '"/><path fill="#306762" d="' + P.archT + '"/></g>' +
+      '<g id="li-needle"><path fill="#993923" d="' + P.needleR + '"/><path fill="#306762" d="' + P.needleT + '"/></g>' +
+      '<g id="li-bl"><g clip-path="url(#li-l)"><path fill="#993923" fill-rule="evenodd" d="' + P.book + '"/></g></g>' +
+      '<g id="li-br"><g clip-path="url(#li-r)"><path fill="#993923" fill-rule="evenodd" d="' + P.book + '"/></g></g>' +
+      '</g></svg>';
+    var q = function (s) { return host.querySelector(s); };
+    var rise = q("#li-rise rect"), needle = q("#li-needle"), bl = q("#li-bl"), br = q("#li-br"), all = q("#li-all");
+
+    return function render(t) {
+      // 1. the book opens from its spine
+      var o = seg(t, .15, 1.15), w = o ? Math.max(.001, back(o)) : .001;
+      var lift = (1 - out(o)) * -28;
+      [[bl, 1], [br, -1]].forEach(function (b) {
+        b[0].setAttribute("opacity", seg(t, .15, .45));
+        b[0].setAttribute("transform", "translate(512 700) skewY(" + (b[1]*-lift) + ") scale(" + w + " 1) translate(-512 -700)");
+      });
+      // 2. the arch rises out of the pages
+      var y = 552 - inOut(seg(t, .85, 1.9)) * 264;
+      rise.setAttribute("y", y);
+      // 3. the needle appears and settles like a compass
+      var n = seg(t, 1.65, 3.1);
+      var angle = n < 1 ? 150 * Math.pow(1 - n, 2.2) * Math.cos(n * 10) : 0;
+      var size = n ? Math.max(.001, back(seg(t, 1.65, 2.15))) : .001;
+      needle.setAttribute("opacity", seg(t, 1.65, 1.85));
+      needle.setAttribute("transform", "translate(512 470) rotate(" + angle + ") scale(" + size + ") translate(-512 -470)");
+      // 4. one gentle pulse to finish
+      var k = 1 + .025 * Math.sin(Math.PI * seg(t, 2.9, 3.6));
+      all.setAttribute("transform", "translate(512 512) scale(" + k + ") translate(-512 -512)");
+    };
+  }
+
+  if (window.LOGO_INTRO_RENDER) { window.createLogo = createLogo; return; }
+
+  try {
+    if (SETTINGS.oncePerVisit && sessionStorage.getItem("logoIntroSeen")) return;
+    sessionStorage.setItem("logoIntroSeen", "1");
+  } catch (e) {}
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var root = document.documentElement;
+  var overlay = document.createElement("div");
+  overlay.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;cursor:pointer;background:" +
+    SETTINGS.background + ";transition:opacity " + SETTINGS.fadeSeconds + "s ease";
+  var box = document.createElement("div");
+  box.style.cssText = "width:min(85vmin,620px);height:min(85vmin,620px)";
+  overlay.appendChild(box);
+  root.appendChild(overlay);
+  var oldOverflow = root.style.overflow;
+  root.style.overflow = "hidden";
+
+  var render = createLogo(box), start = null, done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    overlay.style.opacity = "0";
+    overlay.style.pointerEvents = "none";
+    root.style.overflow = oldOverflow;
+    setTimeout(function () { overlay.remove(); }, SETTINGS.fadeSeconds * 1000 + 50);
+  }
+  overlay.addEventListener("click", finish);   // click to skip
+  setTimeout(finish, SETTINGS.holdSeconds * 1000);
+  render(0);
+  requestAnimationFrame(function frame(now) {
+    if (start === null) start = now;
+    render((now - start) / 1000);
+    if (!done) requestAnimationFrame(frame);
+  });
+})();
+
+</script><script>
+const LOGO="data:image/jpeg;base64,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";
+const CATS=['Library','Counseling','Accessibility','Offices'];
+const R=[
+['Main Campus Library',0,'Founders Hall, Main Quad','Mon–Fri: 7:30 AM – 11:00 PM','(555) 234-5601','library.desk@campus.edu','Research help desks, quiet study floors and group rooms.'],
+['Science & Engineering Library',0,'Maxwell Science Wing, Level 2','Mon–Sat: 8:00 AM – 9:00 PM','(555) 234-5602','stem.library@campus.edu','STEM reference desk, 3D printing lab and workstations.'],
+['Student Counseling Center',1,'Wellness Hall, Room 210','Mon–Fri: 8:30 AM – 6:00 PM','(555) 234-5700','counseling@campus.edu','Confidential individual therapy, walk-ins and stress workshops.'],
+['24/7 Wellbeing & Crisis Line',1,'Phone & Telehealth Support','Daily: 24 Hours','(555) 234-9911','wellbeing@campus.edu','After-hours support by campus clinicians.'],
+['Accessibility & Accommodations',2,'Student Union, Suite 104','Mon–Fri: 8:00 AM – 5:00 PM','(555) 234-5800','access@campus.edu','Testing rooms, note-taking, captioning and assistive tech.'],
+['Accessible Campus Transit',2,'North Gate Mobility Hub','Mon–Fri: 7:00 AM – 8:00 PM','(555) 234-5801','transit@campus.edu','Wheelchair-accessible van rides between campus buildings.'],
+['Registrar & Student Records',3,'Administration Building, 1st Floor','Mon–Fri: 9:00 AM – 5:00 PM','(555) 234-5900','registrar@campus.edu','Transcripts, enrollment proof and registration support.'],
+['Campus Health & Wellness Clinic',3,'Wellness Hall, Ground Floor','Mon–Fri: 8:00 AM – 6:30 PM','(555) 234-5901','health@campus.edu','Primary care, immunizations and lab testing.']];
+try{R.push(...(JSON.parse(localStorage.getItem('added'))||[]))}catch(e){}
+function status(h){if(h.includes('24 Hours'))return ' <small>● Open now</small>';const m=h.match(/^Mon.(Fri|Sat): (\d+):(\d+) (AM|PM) . (\d+):(\d+) (AM|PM)/);if(!m)return '';const t=(a,b,p)=>(a%12+(p=='PM'?12:0))*60+ +b,d=new Date(),n=d.getHours()*60+d.getMinutes(),open=d.getDay()>0&&d.getDay()<=(m[1]=='Fri'?5:6)&&n>=t(m[2],m[3],m[4])&&n<t(m[5],m[6],m[7]);return ` <small>${open?'● Open now':'○ Closed'}</small>`}
+function copy(b,i){navigator.clipboard.writeText(R[i][4]).then(()=>b.textContent='Copied',()=>b.textContent='Copy failed')}
+function addRes(){if(role!='admin')return;const g=s=>$(s).value.replace(/[<>"]/g,'').trim(),n=g('#an'),p=g('#ap');if(!n||!p){$('#aerr').textContent='Enter a name and phone number.';return}const o=ed<0?0:R[ed],r=[n,+$('#ac').value,g('#al')||'Campus',g('#ah')||'Hours not listed',p,o?o[5]:'Not listed',o?o[6]:'Added by admin.'];if(o)R[ed]=r;else R.push(r);store();c=-1;q='';go('contacts')}
+let role='guest';
+try{const x=JSON.parse(localStorage.getItem('res'));if(x)R.splice(0,R.length,...x)}catch(e){}
+try{CATS.push(...(JSON.parse(localStorage.getItem('cats'))||[]))}catch(e){}
+function addCat(){if(role!='admin')return;const n=$('#cn').value.replace(/[<>"]/g,'').trim();if(!n||CATS.some(x=>x.toLowerCase()==n.toLowerCase())){$('#cerr').textContent=n?'That category already exists.':'Enter a category name.';return}CATS.push(n);try{localStorage.setItem('cats',JSON.stringify(CATS.slice(4)))}catch(e){}c=-1;q='';go('home')}
+function get(k){try{return localStorage.getItem(k+key())||''}catch(e){return ''}}
+function put(k,x){try{localStorage.setItem(k+key(),x)}catch(e){}}
+function avatar(){const p=get('pic');return p.startsWith('data:image/jpeg')?`<img src="${p}" alt="Profile photo" style="width:96px;height:96px;border-radius:50%;object-fit:cover">`:`<div style="width:96px;height:96px;border-radius:50%;margin:auto;background:#983125;color:#fff;font:700 30px/96px Outfit,sans-serif">${{admin:'AD',student:((me&&me.name)||'S').slice(0,2).toUpperCase(),guest:'G'}[role]}</div>`}
+function photo(f){if(!f)return;const im=new Image(),r=new FileReader();im.onload=()=>{const k=document.createElement('canvas'),s=Math.min(im.width,im.height);k.width=k.height=240;k.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);const u=k.toDataURL('image/jpeg',.8);put('pic',u);draw()};r.onload=()=>im.src=r.result;r.readAsDataURL(f)}
+function saveInfo(b){put('ph',$('#pp').value.replace(/[<>"]/g,''));put('dp',$('#pd').value.replace(/[<>"]/g,''));b.textContent='Saved'}
+let me=null;
+function users(){try{return JSON.parse(localStorage.getItem('users'))||{}}catch(e){return {}}}
+function key(){return role=='student'&&me&&me.email!='saran.p@campus.edu'?me.email:role}
+function register(){const g=s=>$(s).value.trim(),n=g('#rn').replace(/[<>"]/g,''),e=g('#re').toLowerCase(),p=$('#rp').value,u=users(),bad=t=>$('#rerr').textContent=t;if(!n||!/^[^@\s<>"]+@[^@\s<>"]+$/.test(e))return bad('Enter your name and a valid email.');if(p.length<6)return bad('Password needs at least 6 characters.');if(p!=$('#rc').value)return bad('Passwords do not match.');if(u[e]||e=='admin@campus.edu'||e=='saran.p@campus.edu')return bad('This email is already registered.');u[e]={name:n,pw:p};try{localStorage.setItem('users',JSON.stringify(u))}catch(x){return bad('Could not save on this device.')}me={name:n,email:e};role='student';c=-1;q='';go('home')}
+function maps(t){return `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">📍 ${t}</a>`}
+let ed=-1;
+function store(){try{localStorage.setItem('res',JSON.stringify(R));localStorage.setItem('saved',JSON.stringify(saved))}catch(e){}}
+function edit(i){ed=i;go('add')}
+function del(b,i){if(role!='admin')return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}R[i][7]=1;saved=saved.filter(x=>x!=i);store();go('contacts')}
+let saved=[0,2];try{saved=JSON.parse(localStorage.getItem('saved'))||saved}catch(e){}
+let v='splash',q='',c=-1,id=0,back='home';
+const $=s=>document.querySelector(s);
+function go(x){v=x;draw();scrollTo(0,0)}
+function open_(i){id=i;back=v;go('detail')}
+function toggle(i){saved=saved.includes(i)?saved.filter(x=>x!=i):[...saved,i];try{localStorage.setItem('saved',JSON.stringify(saved))}catch(e){}draw()}
+const sb=i=>`<button class="${saved.includes(i)?'on':''}" onclick="toggle(${i})">${saved.includes(i)?'★ Saved':'☆ Save'}</button>`;
+const card=i=>{const r=R[i];return `<div class="card"><span class="tag">${CATS[r[1]]}</span>${status(r[3])}<h3>${r[0]}</h3><small>${maps(r[2])}<br>${r[3]}</small><div class="row"><button class="pri" onclick="open_(${i})">View contact</button>${sb(i)}</div></div>`};
+function list(){const m=R.map((r,i)=>i).filter(i=>!R[i][7]&&(c<0||R[i][1]==c)&&(R[i][0]+CATS[R[i][1]]+R[i][6]).toLowerCase().includes(q.toLowerCase()));$('#list').innerHTML=`<small>${m.length} found</small>`+(m.map(card).join('')||'<p>No match. Try “library” or choose All.</p>')}
+function login(guest){const e=guest?'':$('#em').value.trim();if(!guest&&(!e.includes('@')||!$('#pw').value)){$('#err').textContent='Enter an email and any password.';return}const a=e.toLowerCase()=='admin@campus.edu';if(a&&$('#pw').value!='admin123'){$('#err').textContent='Wrong admin password.';return}const u=users()[e.toLowerCase()];if(!guest&&!a&&e.toLowerCase()!='saran.p@campus.edu'&&(!u||u.pw!=$('#pw').value)){$('#err').textContent=u?'Wrong password.':'No account found. Tap Create new account.';return}me=guest?null:{email:e.toLowerCase(),name:u?u.name:'Saran P'};role=guest?'guest':a?'admin':'student';c=-1;q='';go('home')}
+function draw(){
+if(v=='splash'){$('#app').innerHTML=`<div onclick="skip()" style="position:fixed;inset:0;background:#f9f4ed;display:flex;align-items:center;justify-content:center"><div id="intro" style="width:85vmin;height:85vmin;max-width:460px;max-height:460px"></div></div>`;const render=createLogo($('#intro'));let t0=null;render(0);requestAnimationFrame(function f(now){if(v!='splash')return;if(t0===null)t0=now;render((now-t0)/1000);requestAnimationFrame(f)});return}
+if(v=='register'){$('#app').innerHTML=`<main class="center" style="padding-top:4vh"><h1>Create account</h1><div class="card" style="text-align:left">Name<input id="rn">Email<input id="re" type="email">Password<input id="rp" type="password" placeholder="At least 6 characters">Confirm password<input id="rc" type="password"><small id="rerr"></small><button class="pri full" onclick="register()">Register</button><button class="full" onclick="go('login')">Back to sign in</button></div></main>`;return}
+if(v=='login'){$('#app').innerHTML=`<main class="center"><img src="${LOGO}" alt="Logo"><h1>Welcome back</h1><p>Sign in to sync your saved campus resources.</p><div class="card" style="text-align:left">University email<input id="em" type="email" value="saran.p@campus.edu">Password<input id="pw" type="password" placeholder="Any password (demo)"><small id="err"></small><button class="pri full" onclick="login()">Sign in</button><button class="full" onclick="login(1)">Browse as guest</button><button class="full" onclick="go('register')">Create new account</button></div></main>`;return}
+let h='';
+if(v=='home'||v=='contacts'){h=`<h1>${v=='home'?'Find campus support':'Campus resources'}</h1>`+(v=='contacts'?`<input aria-label="Search" placeholder="Search library, counseling…" value="${q.replace(/"/g,'&quot;')}" oninput="q=this.value;list()"><div class="chips">${['All',...CATS].map((n,i)=>`<button class="${c==i-1?'pri':''}" onclick="c=${i-1};draw()">${n}</button>`).join('')}</div>`:'')+(v=='home'?`<h3>I need help with…</h3><div class="chips" style="margin-top:8px">${[['Stress',2],['Study space',0],['Certificates',6],['Wheelchair',5],['Feeling sick',7]].filter(x=>!R[x[1]][7]).map(x=>`<button onclick="open_(${x[1]})">${x[0]}</button>`).join('')}</div><div class="grid">${CATS.map((n,i)=>`<button onclick="c=${i};go('contacts')"><b class="t">${n}</b><br><small>${R.filter(r=>r[1]==i&&!r[7]).length} resources</small></button>`).join('')}</div>`:'')+`${role=='admin'?`<button class="full" onclick="ed=-1;go('add')">+ Add resource</button><button class="full" onclick="go('cat')">+ Add category</button>`:''}${v=='contacts'?'<div id="list"></div>':''}`}
+if(v=='detail'){const r=R[id];h=`<button onclick="go(back)">← Back</button><div class="card"><span class="tag">${CATS[r[1]]}</span>${status(r[3])}<h1>${r[0]}</h1><p>${r[6]}</p><p><b>Hours:</b> ${r[3]}<br><b>Location:</b> ${maps(r[2])}<br><b>Phone:</b> ${r[4]}<br><b>Email:</b> ${r[5]}</p><div class="row"><a class="btn pri" href="tel:${r[4].replace(/\D/g,'')}">Call</a><button onclick="copy(this,${id})">Copy number</button>${sb(id)}</div><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(r[0]+'\n'+r[4]+'\n'+r[2]+'\n'+r[3])}">Share on WhatsApp</a></div>${role=='admin'?`<div class="row"><button onclick="edit(${id})">Edit</button>${id==3?'':`<button onclick="del(this,${id})">Delete</button>`}</div>`:''}</div><p><small>Sample contact for demo only.</small></p>`}
+if(v=='add'&&role=='admin')h=`<button onclick="go('home')">← Back</button><div class="card"><h3>${ed<0?'Add':'Edit'} resource</h3><input id="an" placeholder="Name"><select id="ac" class="btn full" aria-label="Category">${CATS.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select><input id="ap" type="tel" placeholder="Phone number"><input id="al" placeholder="Location"><input id="ah" placeholder="Opening hours"><small id="aerr"></small><button class="pri full" onclick="addRes()">Save resource</button></div>`;
+if(v=='cat'&&role=='admin')h=`<button onclick="go('home')">← Back</button><div class="card"><h3>Add category</h3><input id="cn" placeholder="Category name, e.g. Hostel"><small id="cerr"></small><button class="pri full" onclick="addCat()">Save category</button></div>`;
+if(v=='sos')h='<h1>Emergency</h1>'+[['Ambulance','108'],['24/7 Wellbeing & Crisis Line (sample)','(555) 234-9911'],['Campus Security (sample)','(555) 234-9000']].map(x=>`<div class="card"><h3>${x[0]}</h3><a class="btn pri full" style="display:block" href="tel:${x[1].replace(/\D/g,'')}">Call ${x[1]}</a></div>`).join('');
+if(v=='saved')h='<h1>Saved resources</h1>'+(saved.map(card).join('')||'<p>Nothing saved yet. Tap ☆ Save on any resource.</p>');
+if(v=='profile')h=`<div class="card"><div style="text-align:center">${avatar()}${role=='guest'?'':`<label class="btn" style="display:inline-block;margin:8px 0">Change photo<input type="file" accept="image/*" hidden onchange="photo(this.files[0])"></label>`}</div><h1>${{admin:'Admin',student:me&&me.name,guest:'Guest'}[role]}</h1><p>${{admin:'admin@campus.edu',student:me&&me.email,guest:'Not signed in'}[role]}</p><span class="tag">${{admin:'Administrator',student:'Student',guest:'Guest'}[role]}</span>${role=='guest'?'':`<h3 style="margin-top:14px">Contact details</h3><label>Phone<input id="pp" type="tel" value="${get('ph')}" placeholder="Add phone number"></label><label>Department<input id="pd" value="${get('dp')}" placeholder="Add department"></label><button class="pri full" onclick="saveInfo(this)">Save details</button>`}</div><button class="full" onclick="document.body.classList.toggle('dark')">Dark mode on / off</button><button class="full" onclick="go('login')">Log out</button>`;
+$('#app').innerHTML=`<header><img src="${LOGO}" alt=""><b class="t">Campus Navigator</b><a href="#" onclick="go('sos');return false">24/7 Help</a></header><main>${h}</main><nav>${[['home','Categories'],['contacts','Contacts'],['saved','Saved ('+saved.length+')'],['profile','Profile']].map(n=>`<button class="${v==n[0]?'sel':''}" onclick="${n[0]=='contacts'?'c=-1;':''}go('${n[0]}')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:0 auto 2px"><path d="${{home:'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M16 8l-2.5 5.5L8 16l2.5-5.5z',contacts:'M4 14v-2a8 8 0 0 1 16 0v2M4 14h4v5H6a2 2 0 0 1-2-2zM20 14h-4v5h2a2 2 0 0 0 2-2zM18 19c0 2-2 3-5 3',saved:'M6 3h12v18l-6-4-6 4zM12 13l-3-3c-1.5-2 1.500-4 3-2c1.500-2 4.500 0 3 2z',profile:'M2 8l10-5 10 5-10 5zM7 11v3c2 2 8 2 10 0v-3M5 22c1-5 13-5 14 0'}[n[0]]}"/></svg>${n[1]}</button>`).join('')}</nav>`;
+if($('#list'))list();
+if(v=='add'&&ed>=0&&$('#an')){const r=R[ed];['#an','#ac','#al','#ah','#ap'].forEach((s,k)=>$(s).value=r[k])}}
+function skip(){if(v=='splash')go('login')}
+draw();setTimeout(skip,4500);
+</script></body></html>
